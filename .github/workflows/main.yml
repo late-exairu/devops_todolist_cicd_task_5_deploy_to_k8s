@@ -130,4 +130,5 @@ jobs:
     with:
       environment: staging
       values: "./todoapp/values/stg.yaml"
+      release-name: todoapp-staging
     secrets: inherit

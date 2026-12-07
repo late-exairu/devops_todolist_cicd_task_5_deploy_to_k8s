@@ -10,6 +10,9 @@ on:
       values:
         type: string
         default: "./todoapp/values.yaml"
+      release-name:
+        type: string
+        default: todoapp
 
 jobs:
   deploy:
@@ -40,7 +43,7 @@ jobs:
 
       - name: Validate Helm install
         run: |
-          helm install --dry-run=server todoapp ./helm-charts/todoapp \
+          helm install --dry-run=server "${{ inputs.release-name }}" ./helm-charts/todoapp \
             -f ./helm-charts/${{ inputs.values }} \
             --set mysql.secrets.MYSQL_ROOT_PASSWORD="${{ secrets.MYSQL_ROOT_PASSWORD }}" \
             --set mysql.secrets.MYSQL_USER="${{ secrets.MYSQL_USER }}" \
@@ -55,7 +58,7 @@ jobs:
 
       - name: Deploy Helm chart atomically
         run: |
-          helm upgrade --install --atomic --wait --timeout 10m todoapp ./helm-charts/todoapp \
+          helm upgrade --install --rollback-on-failure --wait --timeout 10m "${{ inputs.release-name }}" ./helm-charts/todoapp \
             -f ./helm-charts/${{ inputs.values }} \
             --set mysql.secrets.MYSQL_ROOT_PASSWORD="${{ secrets.MYSQL_ROOT_PASSWORD }}" \
             --set mysql.secrets.MYSQL_USER="${{ secrets.MYSQL_USER }}" \
