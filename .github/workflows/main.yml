@@ -129,4 +129,5 @@ jobs:
     uses: ./.github/workflows/deploy-to-aks.yml
     with:
       environment: staging
+      values: "./todoapp/values/stg.yaml"
     secrets: inherit
